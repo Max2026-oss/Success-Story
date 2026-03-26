@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Go2Marine — SEO Recovery Case Study</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#1a1a17;
+  --gold:#c8993a;
+  --w90:rgba(255,255,255,.90);
+  --w60:rgba(255,255,255,.60);
+  --w40:rgba(255,255,255,.40);
+  --w20:rgba(255,255,255,.20);
+  --rule:rgba(255,255,255,.09);
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--w90);
+  font-weight:300;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ═══════════════════════════════
+   COVER — full viewport, two equal columns
+═══════════════════════════════ */
+.cover{
+  width:100%;
+  height:100vh;
+  min-height:600px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--rule);
+}
+
+.cover-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:72px;
+  border-right:1px solid var(--rule);
+  gap:36px;
+}
+
+.c-eyebrow{
+  font-size:9.5px;font-weight:400;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--w40);
+}
+
+.c-title{
+  font-family:'EB Garamond',serif;
+  font-size:clamp(48px,6vw,88px);
+  font-weight:400;color:var(--w90);
+  line-height:1.05;letter-spacing:-.5px;
+}
+
+.c-title em{font-style:italic;color:var(--gold);}
+
+.c-sub{
+  font-family:'EB Garamond',serif;
+  font-size:clamp(15px,1.4vw,19px);
+  font-weight:400;color:var(--w90);
+  line-height:1.85;
+  max-width:460px;
+}
+
+.c-sub em{font-style:italic;color:var(--gold);}
+
+.cover-right{
+  display:flex;
+  flex-direction:column;
+  padding:72px;
+}
+
+.c-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:1px;
+  background:var(--rule);
+  flex:1;
+}
+
+.c-stat{
+  background:var(--bg);
+  padding:40px 36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+}
+
+.c-stat-label{
+  font-size:9px;font-weight:400;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--w40);
+}
+
+.c-stat-val{
+  font-family:'EB Garamond',serif;
+  font-size:clamp(28px,3.5vw,48px);
+  font-weight:400;color:var(--gold);line-height:1;
+}
+
+.c-stat-note{font-size:11px;color:var(--w40);font-weight:300;}
+
+.c-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  padding-top:24px;
+  border-top:1px solid var(--rule);
+  margin-top:24px;
+  flex-shrink:0;
+}
+
+.c-client{
+  font-family:'EB Garamond',serif;
+  font-size:16px;color:var(--w60);font-weight:400;
+}
+
+.c-period{font-size:10px;color:var(--w40);font-weight:300;margin-top:4px;}
+
+.c-conf{
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--w40);
+  border:1px solid var(--rule);
+  padding:7px 16px;white-space:nowrap;
+}
+
+/* ═══════════════════════════════
+   CONTENT SECTIONS
+═══════════════════════════════ */
+.section{
+  padding:56px 72px;
+  border-bottom:1px solid var(--rule);
+}
+
+.eyebrow{
+  font-size:9.5px;font-weight:400;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+
+.eyebrow::before{
+  content:'';width:16px;height:1px;
+  background:var(--gold);flex-shrink:0;
+}
+
+.sec-title{
+  font-family:'EB Garamond',serif;
+  font-size:32px;font-weight:400;color:var(--w90);
+  line-height:1.2;margin-bottom:16px;
+}
+
+.sec-body{
+  font-size:13px;color:var(--w60);
+  line-height:1.85;font-weight:300;max-width:640px;
+}
+
+.sec-body+.sec-body{margin-top:14px;}
+
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0;}
+
+/* issues */
+.issues{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0 48px;margin-top:28px;
+}
+
+.issue{
+  font-size:12.5px;color:var(--w60);font-weight:300;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--rule);
+}
+
+.issue::before{
+  content:'';width:4px;height:4px;
+  border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+
+/* timeline */
+.timeline{margin:32px 0;}
+
+.tl-item{
+  display:grid;grid-template-columns:110px 1fr;
+  gap:32px;padding:24px 0;
+  border-top:1px solid var(--rule);
+}
+
+.tl-item:last-child{border-bottom:1px solid var(--rule);}
+
+.tl-date{
+  font-size:9.5px;font-weight:400;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--gold);
+  padding-top:3px;line-height:1.6;
+}
+
+.tl-date.dim{color:var(--w40);}
+
+.tl-title{
+  font-family:'EB Garamond',serif;
+  font-size:18px;font-weight:400;color:var(--w90);margin-bottom:6px;
+}
+
+.tl-body{font-size:12.5px;color:var(--w60);line-height:1.75;font-weight:300;}
+
+/* bars */
+.bar-section{margin:32px 0;}
+
+.bar-title{
+  font-family:'EB Garamond',serif;
+  font-size:18px;font-weight:400;color:var(--w90);margin-bottom:4px;
+}
+
+.bar-sub{font-size:11px;color:var(--w40);margin-bottom:20px;}
+
+.bar-row{
+  display:grid;grid-template-columns:160px 1fr 64px;
+  align-items:center;gap:16px;margin-bottom:12px;
+}
+
+.bar-name{font-size:11px;font-weight:400;color:var(--w60);text-align:right;white-space:nowrap;}
+.bar-name.hi{color:var(--gold);}
+
+.bar-track{height:2px;background:var(--w20);position:relative;}
+
+.bar-fill{position:absolute;left:0;top:0;height:100%;background:var(--w40);}
+.bar-fill.hi{background:var(--gold);}
+
+.bar-val{font-size:11px;font-weight:400;color:var(--w60);text-align:right;white-space:nowrap;}
+.bar-val.hi{color:var(--gold);}
+
+/* stat list */
+.stat-list{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);margin:32px 0;
+}
+
+.stat-list-item{padding:28px 16px 28px 0;border-right:1px solid var(--rule);}
+.stat-list-item:last-child{border-right:none;padding-right:0;}
+
+.stat-list-lbl{
+  font-size:9px;font-weight:400;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--w40);margin-bottom:8px;
+}
+
+.stat-list-val{
+  font-family:'EB Garamond',serif;
+  font-size:34px;font-weight:400;color:var(--gold);
+  line-height:1;margin-bottom:6px;
+}
+
+.stat-list-note{font-size:12px;color:var(--w60);}
+
+/* metric row */
+.metric-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);margin:32px 0;
+}
+
+.metric-item{padding:28px 16px 28px 0;border-right:1px solid var(--rule);}
+.metric-item:last-child{border-right:none;padding-right:0;}
+
+.metric-lbl{
+  font-size:9px;font-weight:400;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--w40);margin-bottom:8px;
+}
+
+.metric-val{
+  font-family:'EB Garamond',serif;
+  font-size:34px;font-weight:400;color:var(--gold);
+  line-height:1;margin-bottom:6px;
+}
+
+.metric-note{font-size:12px;color:var(--w60);}
+
+/* callout */
+.callout{
+  border-left:2px solid var(--gold);
+  padding:14px 20px;margin:24px 0;
+}
+
+.callout.dim{border-left-color:var(--w20);}
+
+.callout-title{
+  font-size:9.5px;font-weight:500;text-transform:uppercase;
+  letter-spacing:1.2px;color:var(--w40);margin-bottom:6px;
+}
+
+.callout-body{font-size:12.5px;color:var(--w60);line-height:1.8;font-weight:300;}
+
+/* closing */
+.closing{
+  padding:80px 72px;text-align:center;
+  border-bottom:1px solid var(--rule);
+}
+
+.closing-label{
+  font-size:9.5px;color:var(--w40);letter-spacing:2.5px;
+  text-transform:uppercase;margin-bottom:20px;
+}
+
+.closing-title{
+  font-family:'EB Garamond',serif;
+  font-size:38px;font-weight:400;color:var(--w90);
+  line-height:1.35;margin-bottom:18px;
+}
+
+.closing-body{
+  font-size:14px;color:var(--w60);
+  max-width:520px;margin:0 auto;
+  line-height:1.85;font-weight:300;
+}
+
+.closing-rule{
+  width:40px;height:1px;
+  background:var(--gold);margin:28px auto 0;
+}
+
+/* footer */
+.footer{
+  padding:16px 72px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+.footer span{font-size:9.5px;color:var(--w40);font-weight:300;}
+
+@media print{body{background:var(--bg);}}
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+
+  <div class="cover-left">
+    <div class="c-eyebrow">SEO Recovery &mdash; Case Study &mdash; 2026</div>
+    <div class="c-title">From Crisis<br>to <em>Growth</em><br>in 11 Weeks</div>
+    <div class="c-sub">After a platform migration left Go2Marine's organic traffic in <em>a 39% freefall,</em> <span style="color:var(--gold)">IT-Geeks</span> stepped in — rebuilding the technical foundation, restoring search visibility, and turning a declining store into <em>its strongest organic performance to date.</em></div>
+  </div>
+
+  <div class="cover-right">
+    <div class="c-stats">
+      <div class="c-stat">
+        <span class="c-stat-label">Google Visibility</span>
+        <span class="c-stat-val">+79%</span>
+        <span class="c-stat-note">Impressions growth</span>
+      </div>
+      <div class="c-stat">
+        <span class="c-stat-label">Review Reach</span>
+        <span class="c-stat-val">+644%</span>
+        <span class="c-stat-note">Snippet impressions</span>
+      </div>
+      <div class="c-stat">
+        <span class="c-stat-label">Returning Customers</span>
+        <span class="c-stat-val">+52%</span>
+        <span class="c-stat-note">6.57% &rarr; 10%</span>
+      </div>
+      <div class="c-stat">
+        <span class="c-stat-label">Peak Daily Clicks</span>
+        <span class="c-stat-val">520</span>
+        <span class="c-stat-note">Post-migration record</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ═══ THE CLIENT ═══ -->
+<div class="section">
+  <div class="eyebrow">The Client</div>
+  <div class="sec-title">Go2Marine.com</div>
+  <p class="sec-body">A U.S.-based marine parts and equipment retailer on Shopify Plus, serving customers across the United States, Canada, Australia, the UK, and New Zealand. They compete in a high-intent search market where organic findability is directly tied to revenue — making their search presence one of the most critical assets in the business.</p>
+</div>
+
+<!-- ═══ THE CHALLENGE ═══ -->
+<div class="section">
+  <div class="eyebrow">The Challenge</div>
+  <div class="sec-title">A Migration That Cost<br>39% of Their Traffic</div>
+  <p class="sec-body">In September 2024, Go2Marine migrated from WordPress to Shopify Plus. The move triggered an immediate drop in organic traffic — and fifteen months later, the site had never recovered. By December 2025 it was still declining, sitting at an average ranking position of 26.2, a CTR below 1%, and a conversion rate of 0.41%.</p>
+  <p class="sec-body">The audit revealed why. The migration had left behind broken redirect chains, missing structured data, and GSC configuration errors — meaning Google could not properly crawl, understand, or credit the site's pages.</p>
+  <div class="issues">
+    <div class="issue">Broken redirect chains</div>
+    <div class="issue">Organic CTR below 1%</div>
+    <div class="issue">Missing structured data</div>
+    <div class="issue">Sitemap issues</div>
+    <div class="issue">GSC configuration errors</div>
+    <div class="issue">Crawl coverage errors</div>
+    <div class="issue">Average position 26+</div>
+    <div class="issue">Keyword count declining</div>
+  </div>
+</div>
+
+<!-- ═══ THE STRATEGY ═══ -->
+<div class="section">
+  <div class="eyebrow">The Strategy</div>
+  <div class="sec-title">Fix the Foundation First —<br>Then Build for Growth</div>
+  <p class="sec-body">The approach was deliberate. Before any growth-oriented work, the site's technical foundation had to be rebuilt. Rankings cannot improve when Google cannot properly crawl and index the pages it is supposed to rank.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">Dec 17&ndash;31<br>2025</div>
+      <div>
+        <div class="tl-title">Discovery, Audit &amp; Foundation</div>
+        <div class="tl-body">Full technical SEO audit. Three critical issue areas identified: broken redirect chains, missing structured data, and GSC configuration errors. Remediation began immediately and performance baselines were established.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">January<br>2026</div>
+      <div>
+        <div class="tl-title">Structured Data &amp; Redirect Remediation</div>
+        <div class="tl-body">Structured data implemented across product, category, and blog pages — Product, Review, BreadcrumbList, and FAQ schema. Priority redirect chains repaired. GSC coverage errors resolved and sitemap corrected.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date dim">February<br>2026</div>
+      <div>
+        <div class="tl-title">Google Re-crawls — Visibility Surges</div>
+        <div class="tl-body">Daily impressions jumped from 33K to 87K — a 201% increase in a single month. Google re-indexed the site and surfaced Go2Marine for a dramatically wider pool of queries. Review snippets began appearing in results at scale.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date dim">March<br>2026</div>
+      <div>
+        <div class="tl-title">New Post-Migration Peak</div>
+        <div class="tl-body">520 organic clicks per day — the highest sustained daily organic traffic since before the September 2024 migration. CTR recovered to 1.21%. The site moved from recovery to active growth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ THE RESULTS ═══ -->
+<div class="section">
+  <div class="eyebrow">The Results</div>
+  <div class="sec-title">Before vs. After —<br>By the Numbers</div>
+  <p class="sec-body">Comparing October 2 &ndash; December 17, 2025 against December 18, 2025 &ndash; March 3, 2026.</p>
+
+  <div class="bar-section">
+    <div class="bar-title">Organic Impressions</div>
+    <div class="bar-sub">Total appearances in Google results across both periods</div>
+    <div class="bar-row">
+      <div class="bar-name">Before</div>
+      <div class="bar-track"><div class="bar-fill" style="width:56%"></div></div>
+      <div class="bar-val">2.22M</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name hi">After &nbsp;+79%</div>
+      <div class="bar-track"><div class="bar-fill hi" style="width:100%"></div></div>
+      <div class="bar-val hi">3.97M</div>
+    </div>
+  </div>
+
+  <div class="bar-section">
+    <div class="bar-title">Daily Organic Clicks</div>
+    <div class="bar-sub">Average clicks per day — pre-migration baseline was 365/day</div>
+    <div class="bar-row">
+      <div class="bar-name">Pre-engagement</div>
+      <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+      <div class="bar-val">365</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">January 2026</div>
+      <div class="bar-track"><div class="bar-fill" style="width:69%"></div></div>
+      <div class="bar-val">360</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">February 2026</div>
+      <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+      <div class="bar-val">445</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name hi">March Peak</div>
+      <div class="bar-track"><div class="bar-fill hi" style="width:100%"></div></div>
+      <div class="bar-val hi">520</div>
+    </div>
+  </div>
+
+  <hr/>
+
+  <div class="stat-list">
+    <div class="stat-list-item">
+      <div class="stat-list-lbl">Review Snippet Impressions</div>
+      <div class="stat-list-val">+644%</div>
+      <div class="stat-list-note">26,560 &rarr; 197,805 — clicks up +346%</div>
+    </div>
+    <div class="stat-list-item">
+      <div class="stat-list-lbl">Product Snippet Impressions</div>
+      <div class="stat-list-val">+130%</div>
+      <div class="stat-list-note">700,901 &rarr; 1,612,661</div>
+    </div>
+    <div class="stat-list-item">
+      <div class="stat-list-lbl">Keyword Coverage</div>
+      <div class="stat-list-val">+4,000</div>
+      <div class="stat-list-note">24,400 &rarr; 28,400 keywords</div>
+    </div>
+    <div class="stat-list-item">
+      <div class="stat-list-lbl">Desktop Ranking Position</div>
+      <div class="stat-list-val">+4.8</div>
+      <div class="stat-list-note">Avg position 22.2 &rarr; 17.4</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">What Review Snippets Mean in Practice</div>
+    <div class="callout-body">Star ratings appearing in Google results before a user even visits the site. Going from 26,560 to 197,805 review snippet impressions means Go2Marine now shows social proof for 7x more searches — one of the highest-ROI outputs of the structured data work.</div>
+  </div>
+</div>
+
+<!-- ═══ BUSINESS IMPACT ═══ -->
+<div class="section">
+  <div class="eyebrow">Business Impact</div>
+  <div class="sec-title">More Revenue. Less Discounting.<br>More Loyal Customers.</div>
+  <p class="sec-body">Despite slightly fewer total sessions due to seasonal patterns, the store produced higher revenue, stronger conversion, and significantly improved customer retention — all within the same 11-week window.</p>
+
+  <div class="metric-row">
+    <div class="metric-item">
+      <div class="metric-lbl">Conversion Rate</div>
+      <div class="metric-val">+17%</div>
+      <div class="metric-note">0.41% &rarr; 0.48%</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-lbl">Returning Customers</div>
+      <div class="metric-val">+52%</div>
+      <div class="metric-note">6.57% &rarr; 10%</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-lbl">Avg Order Value</div>
+      <div class="metric-val">+5.3%</div>
+      <div class="metric-note">Per order increase</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-lbl">Net Sales</div>
+      <div class="metric-val">+2%</div>
+      <div class="metric-note">Period vs period</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">More Revenue, Fewer Discounts</div>
+    <div class="callout-body">Gross sales grew 1.4% period over period while discounting fell 14%. The store generated more revenue without relying on promotions — a clear signal of stronger customer intent and improved product page quality.</div>
+  </div>
+
+  <div class="callout dim">
+    <div class="callout-title">Bing Revenue Nearly Doubled</div>
+    <div class="callout-body">Bing channel revenue grew 99% over the same period — confirming the technical improvements had a positive impact across all search engines, not just Google.</div>
+  </div>
+</div>
+
+<!-- ═══ CLOSING ═══ -->
+<div class="closing">
+  <div class="closing-label">The Bottom Line</div>
+  <div class="closing-title">The crisis is resolved.<br>The recovery is complete.<br>The site is growing again.</div>
+  <div class="closing-body">In 11 weeks, IT-Geeks took Go2Marine from its lowest organic performance since migration to a new all-time traffic peak. With a solid technical foundation and traffic accelerating past pre-engagement levels, the path to exceeding pre-migration performance is clear and underway.</div>
+  <div class="closing-rule"></div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <span>Go2Marine.com &mdash; SEO Recovery Case Study &mdash; IT-Geeks Digital</span>
+  <span>Dec 2025 &ndash; Mar 2026 &mdash; Confidential</span>
+</div>
+
+</body>
+</html>
